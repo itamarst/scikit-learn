@@ -672,6 +672,8 @@ def test_cv_results(Est):
     )
 
 
+# This test relies on mutating shared state in a particular order, so as such
+# doesn't work in either thread- or process-based parallelism.
 @skip_if_use_threading_backend_with_high_parallelism
 @pytest.mark.parametrize("Est", (HalvingGridSearchCV, HalvingRandomSearchCV))
 def test_base_estimator_inputs(Est):
