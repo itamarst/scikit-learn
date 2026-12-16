@@ -559,7 +559,6 @@ def test_top_k(k, itr, expected):
     assert np.all(got == expected)
 
 
-@skip_if_use_threading_backend_with_high_parallelism
 @pytest.mark.parametrize("Est", (HalvingRandomSearchCV, HalvingGridSearchCV))
 def test_cv_results(Est):
     # test that the cv_results_ matches correctly the logic of the
